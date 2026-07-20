@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_partners
+    description: One row per university partner, lightly cleaned from the raw seed.
+    columns:
+      - name: partner_id
+        tests: [unique, not_null]
+
+  - name: stg_programs
+    description: One row per academic program, scoped to a partner.
+    columns:
+      - name: program_id
+        tests: [unique, not_null]
+      - name: partner_id
+        tests:
+          - relationships:
+              to: ref('stg_partners')
+              field: partner_id
+
+  - name: stg_students
+    description: One row per student.
+    columns:
+      - name: student_id
+        tests: [unique, not_null]
+
+  - name: stg_enrollments
+    description: >
+      One row per student-program enrollment record, with foreign keys
+      coalesced to an explicit 'UNKNOWN' sentinel instead of NULL so
+      orphaned references are queryable rather than silently dropped.
+    columns:
+      - name: enrollment_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['applied', 'admitted', 'enrolled', 'active', 'melted', 'withdrawn', 'graduated']

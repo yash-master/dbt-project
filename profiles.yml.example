@@ -1,0 +1,15 @@
+# Copy this to ~/.dbt/profiles.yml (or set DBT_PROFILES_DIR to this repo).
+# Runs entirely against a local DuckDB file — no warehouse account needed.
+#
+# To point this at a real warehouse instead (what I use for this pattern at
+# work), swap this block for a `type: databricks` or `type: snowflake`
+# profile — the models/macros/tests don't need to change, since they're
+# written in portable dbt SQL.
+
+enrollment_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: dev.duckdb
+      threads: 4

@@ -1,0 +1,24 @@
+program_id,partner_id,program_name,department,credit_hours
+PR0001,P001,MSN - Nurse Educator,Nursing,36
+PR0002,P001,MSN - Nurse Educator,Nursing,48
+PR0003,P002,Ed.D. - Educational Leadership,Education,60
+PR0004,P002,MS - Data Analytics,Technology,30
+PR0005,P003,MS - Cybersecurity,Technology,42
+PR0006,P003,MS - Data Analytics,Technology,36
+PR0007,P004,MPH - Public Health,Health Sciences,30
+PR0008,P004,MBA - Healthcare Management,Business,48
+PR0009,P005,MPH - Public Health,Health Sciences,42
+PR0010,P005,MBA - General Management,Business,42
+PR0011,P006,Ed.D. - Educational Leadership,Education,60
+PR0012,P006,MBA - Healthcare Management,Business,48
+PR0013,P007,MSN - Nurse Educator,Nursing,42
+PR0014,P007,MBA - General Management,Business,42
+PR0015,P008,MSW - Social Work,Social Work,30
+PR0016,P008,MSN - Family Nurse Practitioner,Nursing,36
+PR0017,P008,MS - Data Analytics,Technology,30
+PR0018,P008,MSW - Social Work,Social Work,30
+PR0019,P009,MS - Data Analytics,Technology,48
+PR0020,P009,MPH - Public Health,Health Sciences,36
+PR0021,P009,MPH - Public Health,Health Sciences,42
+PR0022,P010,MS - Data Analytics,Technology,30
+PR0023,P010,MBA - General Management,Business,36

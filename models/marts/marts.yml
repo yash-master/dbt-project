@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: dim_partner
+    description: One row per university partner.
+    columns:
+      - name: partner_id
+        tests: [unique, not_null]
+
+  - name: dim_program
+    description: One row per academic program.
+    columns:
+      - name: program_id
+        tests: [unique, not_null]
+
+  - name: dim_student
+    description: One row per student.
+    columns:
+      - name: student_id
+        tests: [unique, not_null]
+
+  - name: dim_date
+    description: Generated date spine for the enrollment activity window.
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+
+  - name: fact_enrollment
+    description: >
+      Grain: one row per enrollment record. Governed status flags
+      (is_new/is_melted/is_billed/is_month_end_active) are computed once,
+      upstream, in int_enrollment_status_flags.
+    columns:
+      - name: enrollment_key
+        tests: [unique, not_null]
+      - name: student_id
+        tests:
+          - relationships:
+              to: ref('dim_student')
+              field: student_id
+      - name: program_id
+        tests:
+          - relationships:
+              to: ref('dim_program')
+              field: program_id
+
+  - name: mart_enrollment_metrics
+    description: >
+      Governed enrollment metrics by partner and term. This is the table
+      partner-facing dashboards should query — new/melted/billed/active
+      counts are defined exactly once here.
+    columns:
+      - name: partner_id
+        tests: [not_null]
